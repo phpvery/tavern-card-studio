@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Browser ES modules for Tavern Card Studio; also lets Node run prompt/unit tests."
+}

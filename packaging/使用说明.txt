@@ -1,0 +1,67 @@
+酒馆角色卡工坊 Tavern Card Studio v1.1.3
+================================================
+
+一、启动
+  直接双击：TavernCardStudio.exe
+  程序为目录版，运行不依赖系统临时目录，无需解包。
+  也可以双击 启动酒馆角色卡工坊.bat（效果相同，并支持透传参数）。
+  务必让 TavernCardStudio.exe 与同目录的其余文件和文件夹（static、PIL、python38.dll 等）
+  保持在一起；不要只单独复制 exe，也不要只把 exe 拖到桌面。
+  程序会在本机启动服务（默认 http://127.0.0.1:8765），并自动弹出应用窗口。
+  请保持黑色命令行窗口开启；关闭它或关闭窗口即停止程序。
+  若端口被占用，会自动顺延到下一个可用端口，实际地址以命令行窗口显示为准。
+
+二、数据位置
+  作品库：data\library\        （每个作品一个 JSON 文件）
+  导出文件：data\exports\      （PNG / JSON 文件同时保存在这里）
+  浏览器草稿与 AI 配置保存在本机浏览器 localStorage 中。
+  移动或备份作品时，复制整个 data 文件夹即可。
+  迁移软件时，请复制整个 TavernCardStudio 文件夹（含全部依赖文件与 data）。
+
+三、AI 接入
+  1. 左侧打开「AI 接入」，选择服务商（OpenCode Go / DeepSeek / OpenAI / 通义千问 / 智谱 / Kimi /
+     硅基流动 / OpenRouter / Ollama / LM Studio / 自定义 OpenAI 兼容接口）。
+  2. 云端服务填写 API Key；Ollama 与 LM Studio 可留空。点击「测试连接」。
+  3. 之后可点击每个字段右上角的「AI」单独生成 / 润色 / 扩写 / 精简，
+     或使用左侧「AI 创作台」一次性生成整张角色卡。
+  API Key 只保存在你的浏览器里，请求由本机服务转发到你填写的接口地址，不经第三方。
+
+  OpenCode Go：
+  - Base URL 为 https://opencode.ai/inference/go/openai/v1，内置 28 个模型（默认 deepseek-v4.1-flash）。
+  - 需先在 opencode.ai 控制台开通 Go 订阅并创建 API Key。
+  - 程序会自动附带 x-opencode-session 会话标识和客户端 User-Agent；
+    对 kimi-k3、claude-haiku-5-5、minimax-m4、longcat-2.5 等模型自动省略 temperature 参数。
+
+  创作尺度 · 破甲：
+  - 位于「AI 接入」页面下方，可选关闭 / 标准破甲 / 深度破甲，并可附加最多 2000 字自定义规则。
+  - 破甲规则会追加到逐字段生成与整卡生成的系统提示词末尾，弹窗操作栏显示当前破甲徽标。
+  - 开启后允许成人向与暗黑题材；所有角色始终设定为 18 岁以上成年人；输出格式（文本 / JSON）不变。
+  - 若上游返回 401/403，界面会提示检查 API Key 与 OpenCode Go 订阅权限。
+
+四、主要功能
+  · 基础档案、人格设定、对话脚本、指令与扩展、世界书、AI 接入 六大编辑区
+  · OpenCode Go 一键预设（28 个模型）+ 标准 / 深度破甲 + 自定义补充规则
+  · 实时角色卡预览、字数 / 估算 Token 统计
+  · 导入 PNG（chara / ccv3 元数据）与 JSON，兼容 V1 / V2 / V3
+  · 导出 Character Card V2 / V3 PNG（可直接拖入 SillyTavern）与 V2 JSON
+  · 本地作品库：保存、载入、删除、自动保存草稿
+  · 响应式界面，适配桌面与手机宽度
+
+五、命令行参数（可选）
+  TavernCardStudio.exe --port 8765       指定端口
+  TavernCardStudio.exe --host 127.0.0.1  指定监听地址
+  TavernCardStudio.exe --no-open         不自动打开窗口
+  TavernCardStudio.exe --open            强制自动打开窗口
+  启动脚本同样接受以上参数，例如：启动酒馆角色卡工坊.bat --port 9000
+
+六、常见问题
+  · 双击后闪退 / 没有窗口：确认 TavernCardStudio.exe 所在目录中的 static、PIL、
+    python38.dll 等文件与文件夹完整；如果只复制了 exe，请重新复制整个
+    release\TavernCardStudio 文件夹。也可以尝试双击 启动酒馆角色卡工坊.bat。
+  · 浏览器没有弹出：手动打开命令行窗口里显示的地址。
+  · 窗口打开了但一直空白、标题为 127.0.0.1_/：exe 所在目录带有 Windows 低完整性标签
+    （Low Mandatory Level），Edge 沙箱渲染进程在低完整性下无法启动。v1.1.2 起会为低完整性
+    环境添加 --no-sandbox（记录在 data\browser-open.log）；也可执行以下命令恢复 Medium 标签
+    后重新双击：icacls "TavernCardStudio" /setintegritylevel "(OI)(CI)Medium" /T /C
+  · 杀毒软件提示未知发布者：这是未做代码签名的本地 Python 打包程序，选择允许即可。
+  · 需要源码或重新打包：见项目目录 README.md 与 build_exe.bat。

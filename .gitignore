@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data and local logs
+data/
+*.log
+
+# PyInstaller / packaging outputs (published as GitHub Release assets)
+build/
+dist/
+release/
+*.spec
+*.zip
+
+# Scratch files
+.ui-shots/
+test-downloads/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db

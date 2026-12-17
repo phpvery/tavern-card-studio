@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>酒馆角色卡工坊 · Tavern Card Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1410'/%3E%3Cpath d='M32 10l5.2 12.8L50 28l-12.8 5.2L32 46l-5.2-12.8L14 28l12.8-5.2z' fill='%23d9a05b'/%3E%3Ccircle cx='32' cy='28' r='4' fill='%231b1410'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6L5 16z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 4.8a5 5 0 0 0-7.1 0L5 12.9V19h6.1l8.1-8.1a5 5 0 0 0 1-6.1z"/><path d="M16 8L4 20"/><path d="M17.5 15H9"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h10"/><path d="M18 18h2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4"/><path d="M15 2v4"/><path d="M9 18v4"/><path d="M15 18v4"/><path d="M2 9h4"/><path d="M2 15h4"/><path d="M18 9h4"/><path d="M18 15h4"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-json" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4l5 5"/><path d="M4 20L16.5 7.5"/><path d="M6 4v3"/><path d="M4.5 5.5h3"/><path d="M19 14v3"/><path d="M17.5 15.5h3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v6c0 3-2 5-5 6"/><path d="M21 11h-5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v6c0 3-2 5-5 6"/></symbol>
+  </svg>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 5l4.6 11.4L40 21l-11.4 4.6L24 37l-4.6-11.4L8 21l11.4-4.6z" fill="currentColor"/><circle cx="24" cy="21" r="3.6" fill="#1d1612"/><path d="M16 40h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>酒馆角色卡工坊</h1>
+          <p>TAVERN CARD STUDIO</p>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-title" id="docTitle">未命名角色</span>
+        <span class="save-state" id="saveState"><i></i><span>草稿</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btnLibrary" title="打开本地作品库"><svg class="icon"><use href="#i-folder"></use></svg><span>作品库</span></button>
+        <button class="btn ghost" id="btnNew" title="新建角色卡"><svg class="icon"><use href="#i-plus"></use></svg><span>新建</span></button>
+        <button class="btn ghost" id="btnImport" title="导入 PNG 或 JSON 角色卡"><svg class="icon"><use href="#i-upload"></use></svg><span>导入</span></button>
+        <button class="btn ghost" id="btnRawJson" title="查看 / 编辑原始 JSON"><svg class="icon"><use href="#i-json"></use></svg><span>JSON</span></button>
+        <button class="btn secondary" id="btnSave" title="保存到本地作品库"><svg class="icon"><use href="#i-save"></use></svg><span>保存</span></button>
+        <button class="btn primary" id="btnExport" title="导出为 PNG 或 JSON"><svg class="icon"><use href="#i-download"></use></svg><span>导出</span></button>
+      </div>
+      <button class="mobile-menu" id="btnMobileMenu" aria-label="打开导航"><svg class="icon"><use href="#i-sliders"></use></svg></button>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-label"><span>栏目目录</span><span class="sidebar-count">6 栏</span></div>
+        <nav class="nav" id="nav" aria-label="编辑栏目目录">
+          <div class="nav-group-title"><span>角色设定</span><em>01–05</em></div>
+          <button class="nav-item active" data-section="profile">
+            <span class="nav-icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">01</i>基础档案</b><small>名字 · 封面 · 标签</small></span>
+            <span class="nav-dot" data-dot="profile"></span>
+          </button>
+          <button class="nav-item" data-section="persona">
+            <span class="nav-icon"><svg class="icon"><use href="#i-feather"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">02</i>人格设定</b><small>描述 · 性格 · 场景</small></span>
+            <span class="nav-dot" data-dot="persona"></span>
+          </button>
+          <button class="nav-item" data-section="dialogue">
+            <span class="nav-icon"><svg class="icon"><use href="#i-message"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">03</i>对话脚本</b><small>开场白 · 示例对话</small></span>
+            <span class="nav-dot" data-dot="dialogue"></span>
+          </button>
+          <button class="nav-item" data-section="directives">
+            <span class="nav-icon"><svg class="icon"><use href="#i-sliders"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">04</i>指令与扩展</b><small>系统提示 · 深度注入</small></span>
+            <span class="nav-dot" data-dot="directives"></span>
+          </button>
+          <button class="nav-item" data-section="lore">
+            <span class="nav-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">05</i>世界书</b><small>设定词条 · 触发关键词</small></span>
+            <span class="nav-dot" data-dot="lore"></span>
+          </button>
+          <div class="nav-group-title nav-group-ai"><span>AI 创作</span><em>06</em></div>
+          <button class="nav-item" data-section="ai">
+            <span class="nav-icon"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+            <span class="nav-text"><b><i class="nav-no">06</i>AI 接入</b><small>接口 · 模型 · 生成参数</small></span>
+            <span class="nav-dot" data-dot="ai"></span>
+          </button>
+        </nav>
+
+        <div class="ai-cta">
+          <div class="ai-cta-glow"></div>
+          <div class="ai-cta-title"><svg class="icon"><use href="#i-sparkles"></use></svg><span>AI 创作台</span></div>
+          <p>只写一句灵感，让 AI 一次生成人设、开场白、示例对话和世界书。</p>
+          <button class="btn ai-full" id="btnWholeCard"><svg class="icon"><use href="#i-wand"></use></svg><span>生成整张角色卡</span></button>
+        </div>
+
+        <div class="sidebar-foot">
+          <span class="foot-dot"></span>
+          <span>本地运行 · 数据保存在这台电脑</span>
+        </div>
+      </aside>
+
+      <main class="editor" id="editor">
+        <!-- ============ PROFILE ============ -->
+        <section class="panel active" data-panel="profile">
+          <header class="panel-head">
+            <div class="eyebrow">01 · IDENTITY</div>
+            <h2>基础档案</h2>
+            <p>决定角色在酒馆里如何被认出。名字、封面与标签会出现在卡片最显眼的位置。</p>
+          </header>
+
+          <div class="form-card">
+            <div class="profile-grid">
+              <div class="cover-editor">
+                <div class="cover-frame" id="coverFrame">
+                  <img id="coverImg" alt="角色封面预览" hidden>
+                  <div class="cover-fallback" id="coverFallback">
+                    <span class="cover-initial" id="coverInitial">T</span>
+                    <span class="cover-fallback-note">默认封面 · 导出时自动绘制</span>
+                  </div>
+                  <button class="cover-overlay" id="btnPickCover" type="button">
+                    <svg class="icon"><use href="#i-image"></use></svg><span>更换封面</span>
+                  </button>
+                </div>
+                <div class="cover-actions">
+                  <button class="btn tiny ghost" id="btnPickCover2" type="button"><svg class="icon"><use href="#i-upload"></use></svg>上传图片</button>
+                  <button class="btn tiny ghost" id="btnRemoveCover" type="button"><svg class="icon"><use href="#i-trash"></use></svg>移除</button>
+                </div>
+                <p class="hint center">建议 3:4 竖图 · PNG / JPG / WebP</p>
+                <input type="file" id="coverInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              </div>
+
+              <div class="profile-fields">
+                <div class="field-row two">
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="fName">角色名称 <span class="req">*</span></label>
+                      <div class="field-tools">
+                        <span class="counter" data-count-for="name"></span>
+                        <button class="ai-chip" type="button" data-ai-field="name"><svg class="icon"><use href="#i-sparkles"></use></svg>AI</button>
+                      </div>
+                    </div>
+                    <input id="fName" data-bind="name" type="text" maxlength="120" placeholder="例如：艾琳 · 夜灯酒馆的老板娘" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="fCreator">作者署名</label>
+                      <div class="field-tools">
+                        <button class="ai-chip" type="button" data-ai-field="creator"><svg class="icon"><use href="#i-sparkles"></use></svg>AI</button>
+                      </div>
+                    </div>
+                    <input id="fCreator" data-bind="creator" type="text" maxlength="80" placeholder="你的名字或 ID" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="field-row two">
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="fVersion">角色版本</label>
+                      <div class="field-tools">
+                        <button class="ai-chip" type="button" data-ai-field="character_version"><svg class="icon"><use href="#i-sparkles"></use></svg>AI</button>
+                      </div>
+                    </div>
+                    <input id="fVersion" data-bind="character_version" type="text" maxlength="40" placeholder="例如：1.0" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="talkRange">健谈程度 <span class="label-note">影响酒馆群聊发言频率</span></label>
+                      <output class="range-output" id="talkValue">0.5</output>
+                    </div>
+                    <input id="talkRange" class="range" type="range" min="0" max="1" step="0.05" value="0.5">
+                    <div class="range-scale"><span>沉默寡言</span><span>侃侃而谈</span></div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-head">
+                    <label for="tagInput">标签</label>
+                    <div class="field-tools">
+                      <span class="counter" id="tagCount"></span>
+                      <button class="ai-chip" type="button" data-ai-field="tags"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成标签</button>
+                    </div>
+                  </div>
+                  <div class="tag-editor" id="tagEditor">
+                    <div class="tag-chips" id="tagChips"></div>
+                    <input id="tagInput" type="text" maxlength="30" placeholder="输入标签后按回车或逗号添加…" autocomplete="off">
+                  </div>
+                </div>
+
+                <label class="switch-line">
+                  <span class="switch"><input type="checkbox" id="favToggle"><i></i></span>
+                  <span class="switch-copy"><b>在酒馆中标记为收藏</b><small>对应卡片的 fav 字段，载入后更容易在列表中找到</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="fCreatorNotes">作者的话 <span class="label-note">写给使用这张卡的玩家，不会直接进入角色扮演上下文</span></label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="creator_notes"></span>
+                  <button class="ai-chip" type="button" data-ai-field="creator_notes"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fCreatorNotes" data-bind="creator_notes" rows="4" placeholder="这张卡适合怎样的玩法？推荐搭配哪些世界书或预设？可以写在这里。"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PERSONA ============ -->
+        <section class="panel" data-panel="persona">
+          <header class="panel-head">
+            <div class="eyebrow">02 · PERSONA</div>
+            <h2>人格设定</h2>
+            <p>角色卡的核心。描述塑造外貌与经历，性格决定说话方式，场景则固定故事的舞台与开场张力。</p>
+          </header>
+
+          <div class="form-card">
+            <div class="field">
+              <div class="field-head">
+                <label for="fDescription">角色描述</label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="description"></span>
+                  <button class="ai-chip" type="button" data-ai-field="description"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fDescription" data-bind="description" rows="13" placeholder="外貌、身份、过往经历、能力、秘密、人际关系与行为习惯……写得越具体，角色越稳定。"></textarea>
+              <div class="field-foot"><span>提示：使用 <code>{{char}}</code> 指代角色，<code>{{user}}</code> 指代玩家。</span></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="fPersonality">性格</label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="personality"></span>
+                  <button class="ai-chip" type="button" data-ai-field="personality"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fPersonality" data-bind="personality" rows="7" placeholder="性格关键词、说话习惯、情绪触发点、矛盾与软肋……例如：表面温和圆滑，实则戒备心极强；被真诚对待时会不自觉地移开视线。"></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="fScenario">场景</label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="scenario"></span>
+                  <button class="ai-chip" type="button" data-ai-field="scenario"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fScenario" data-bind="scenario" rows="7" placeholder="故事发生在何时何地？当前局势、角色与 {{user}} 的关系、正在逼近的冲突是什么？"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ DIALOGUE ============ -->
+        <section class="panel" data-panel="dialogue">
+          <header class="panel-head">
+            <div class="eyebrow">03 · DIALOGUE</div>
+            <h2>对话脚本</h2>
+            <p>开场白决定第一印象；备用开场白带来不同时间线与情绪；示例对话则是最有效的语气校准器。</p>
+          </header>
+
+          <div class="form-card">
+            <div class="field">
+              <div class="field-head">
+                <label for="fFirstMes">开场白 <span class="req">*</span></label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="first_mes"></span>
+                  <button class="ai-chip" type="button" data-ai-field="first_mes"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fFirstMes" data-bind="first_mes" rows="11" placeholder="用一段有画面感的场景开场：环境、角色的动作与台词，然后给 {{user}} 留出回应的空间。不要替 {{user}} 说话或行动。"></textarea>
+              <div class="field-foot"><span>建议 250–450 字，以动作、对白或悬念收尾。</span></div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="card-head-row">
+              <div>
+                <h3>备用开场白</h3>
+                <p class="hint">不同的时间、地点或关系阶段，让同一张卡拥有多种打开方式。</p>
+              </div>
+              <div class="head-actions">
+                <button class="ai-chip" type="button" data-ai-field="alternate_greetings"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成一组</button>
+                <button class="btn small secondary" id="btnAddGreeting" type="button"><svg class="icon"><use href="#i-plus"></use></svg>添加开场白</button>
+              </div>
+            </div>
+            <div class="greeting-list" id="greetingList"></div>
+          </div>
+
+          <div class="form-card">
+            <div class="field">
+              <div class="field-head">
+                <label for="fMesExample">示例对话</label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="mes_example"></span>
+                  <button class="ai-chip" type="button" data-ai-field="mes_example"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fMesExample" data-bind="mes_example" rows="11" placeholder="<START>&#10;{{user}}: ……&#10;{{char}}: ……"></textarea>
+              <div class="field-foot"><span>用 <code>&lt;START&gt;</code> 分隔不同示例；只写角色会如何回应，不必写完整长对话。</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ DIRECTIVES ============ -->
+        <section class="panel" data-panel="directives">
+          <header class="panel-head">
+            <div class="eyebrow">04 · DIRECTIVES</div>
+            <h2>指令与扩展</h2>
+            <p>系统提示与历史后指令用于约束模型行为；深度提示词会在对话的指定深度再次强调关键设定。</p>
+          </header>
+
+          <div class="form-card">
+            <div class="field">
+              <div class="field-head">
+                <label for="fSystemPrompt">系统提示词 <span class="label-note">System Prompt，覆盖酒馆默认主提示</span></label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="system_prompt"></span>
+                  <button class="ai-chip" type="button" data-ai-field="system_prompt"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fSystemPrompt" data-bind="system_prompt" rows="7" placeholder="例如：你将扮演 {{char}}，始终保持角色口吻，不替 {{user}} 行动或说话。"></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="fPostHistory">历史后指令 <span class="label-note">Post-History Instructions，插入在聊天记录之后</span></label>
+                <div class="field-tools">
+                  <span class="counter" data-count-for="post_history_instructions"></span>
+                  <button class="ai-chip" type="button" data-ai-field="post_history_instructions"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+                </div>
+              </div>
+              <textarea id="fPostHistory" data-bind="post_history_instructions" rows="6" placeholder="例如：保持叙事节奏，每次回复 2–4 段；记住 {{char}} 不会主动透露自己的真实身份。"></textarea>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="card-head-row">
+              <div>
+                <h3>深度提示词 <span class="badge-soft">Depth Prompt</span></h3>
+                <p class="hint">在聊天记录倒数第 N 层再注入一次，适合反复强调口癖、禁忌或叙事规则。</p>
+              </div>
+              <button class="ai-chip" type="button" data-ai-field="extensions.depth_prompt.prompt"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成</button>
+            </div>
+            <div class="field">
+              <textarea id="fDepthPrompt" data-bind="extensions.depth_prompt.prompt" rows="4" placeholder="例如：{{char}} 说话简短、克制，习惯用反问回避真正的问题；绝不会称呼 {{user}} 为“主人”。"></textarea>
+            </div>
+            <div class="field-row two">
+              <div class="field">
+                <label for="fDepth">注入深度 <span class="label-note">距离对话末尾的消息条数</span></label>
+                <input id="fDepth" data-bind="extensions.depth_prompt.depth" data-type="int" type="number" min="0" max="100" step="1" value="4">
+              </div>
+              <div class="field">
+                <label for="fDepthRole">注入角色</label>
+                <select id="fDepthRole" data-bind="extensions.depth_prompt.role">
+                  <option value="system">system · 系统</option>
+                  <option value="user">user · 用户</option>
+                  <option value="assistant">assistant · 角色</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card subtle-card">
+            <details class="advanced-details" id="extAdvanced">
+              <summary><span><svg class="icon"><use href="#i-json"></use></svg> 其他扩展字段（高级）</span><small>SillyTavern 扩展会保存在 extensions 中，这里可编辑非内置键</small></summary>
+              <div class="details-body">
+                <p class="hint">仅显示由其他酒馆插件写入的扩展键。编辑后点击「应用扩展 JSON」；留空对象 <code>{}</code> 表示清空。</p>
+                <textarea id="extJson" rows="6" spellcheck="false" placeholder="{}"></textarea>
+                <div class="inline-actions">
+                  <button class="btn small secondary" id="btnApplyExt" type="button"><svg class="icon"><use href="#i-check"></use></svg>应用扩展 JSON</button>
+                  <span class="inline-note" id="extJsonNote"></span>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ============ LORE ============ -->
+        <section class="panel" data-panel="lore">
+          <header class="panel-head">
+            <div class="eyebrow">05 · LOREBOOK</div>
+            <h2>世界书</h2>
+            <p>当对话中出现关键词时自动注入的设定词条。把秘密、地点、人物关系与规则拆成独立条目，让长设定也能被精准触发。</p>
+          </header>
+
+          <div class="form-card">
+            <div class="card-head-row">
+              <div>
+                <h3>世界书设置</h3>
+                <p class="hint">对应 Character Book，会随角色卡一起导出。</p>
+              </div>
+              <span class="badge-soft" id="bookBadge">0 个条目</span>
+            </div>
+            <div class="field-row two">
+              <div class="field">
+                <label for="fBookName">世界书名称</label>
+                <input id="fBookName" type="text" maxlength="120" placeholder="例如：灰烬港设定集" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="fBookDesc">世界书简介</label>
+                <input id="fBookDesc" type="text" maxlength="300" placeholder="一句话说明这本世界书收录了什么" autocomplete="off">
+              </div>
+            </div>
+            <div class="field-row three">
+              <div class="field">
+                <label for="fScanDepth">扫描深度 <span class="label-note">消息条数</span></label>
+                <input id="fScanDepth" type="number" min="0" max="100" step="1" placeholder="默认">
+              </div>
+              <div class="field">
+                <label for="fTokenBudget">Token 预算</label>
+                <input id="fTokenBudget" type="number" min="0" max="32768" step="64" placeholder="默认">
+              </div>
+              <div class="field switch-field">
+                <span class="field-label">递归扫描</span>
+                <label class="switch-line compact">
+                  <span class="switch"><input type="checkbox" id="fRecursive"><i></i></span>
+                  <span class="switch-copy"><b>启用</b><small>注入内容再次触发其他条目</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-bar">
+            <div>
+              <h3>设定条目</h3>
+              <p class="hint">关键词用逗号分隔；常驻条目会始终注入，不需要触发词。</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn small ai-soft" id="btnAiLore" type="button"><svg class="icon"><use href="#i-sparkles"></use></svg>AI 生成世界书</button>
+              <button class="btn small secondary" id="btnAddLore" type="button"><svg class="icon"><use href="#i-plus"></use></svg>新增条目</button>
+            </div>
+          </div>
+          <div class="lore-list" id="loreList"></div>
+        </section>
+
+        <!-- ============ AI SETTINGS ============ -->
+        <section class="panel" data-panel="ai">
+          <header class="panel-head">
+            <div class="eyebrow">06 · AI ENGINE</div>
+            <h2>AI 接入</h2>
+            <p>接入任意 OpenAI 兼容接口，让 AI 生成或润色角色卡的每一项数据。密钥只保存在当前浏览器，由本地后端转发到你填写的接口。</p>
+          </header>
+
+          <div class="ai-hero">
+            <div class="ai-hero-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></div>
+            <div>
+              <h3>你的 AI 写作搭档</h3>
+              <p>支持 DeepSeek、OpenAI、通义千问、智谱 GLM、Kimi、硅基流动、OpenRouter，以及 Ollama / LM Studio 本地模型。</p>
+            </div>
+            <span class="status-pill" id="aiConfigStatus"><i></i><span>未配置</span></span>
+          </div>
+
+          <div class="form-card">
+            <div class="card-head-row">
+              <div>
+                <h3>接口配置</h3>
+                <p class="hint">选择预设会填入对应的 Base URL 与推荐模型，你仍可手动覆盖任何字段。</p>
+              </div>
+              <button class="btn small ghost" id="btnToggleKey" type="button"><svg class="icon"><use href="#i-eye"></use></svg><span>显示密钥</span></button>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <label for="aiPreset">服务商预设</label>
+                <select id="aiPreset">
+                  <option value="deepseek">DeepSeek 深度求索</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="opencode-go">OpenCode Go（订阅制 · 多模型）</option>
+                  <option value="dashscope">通义千问（DashScope 兼容模式）</option>
+                  <option value="zhipu">智谱 GLM</option>
+                  <option value="moonshot">Moonshot Kimi</option>
+                  <option value="siliconflow">硅基流动 SiliconFlow</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="ollama">Ollama（本地）</option>
+                  <option value="lmstudio">LM Studio（本地）</option>
+                  <option value="custom">自定义接口</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="aiBaseUrl">API Base URL</label>
+                <input id="aiBaseUrl" type="url" spellcheck="false" placeholder="https://api.deepseek.com/v1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <label for="aiApiKey">API Key <span class="label-note">本地模型可留空</span></label>
+                <input id="aiApiKey" type="password" spellcheck="false" placeholder="sk-…" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="aiModel">模型名称</label>
+                <div class="input-with-btn">
+                  <input id="aiModel" type="text" spellcheck="false" list="modelList" placeholder="deepseek-chat" autocomplete="off">
+                  <datalist id="modelList"></datalist>
+                  <button class="btn small secondary" id="btnFetchModels" type="button" title="从接口获取可用模型列表"><svg class="icon"><use href="#i-refresh"></use></svg><span>获取模型</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <div class="field-head">
+                  <label for="aiTemp">创意度 Temperature</label>
+                  <output class="range-output" id="aiTempValue">0.85</output>
+                </div>
+                <input id="aiTemp" class="range" type="range" min="0" max="1.5" step="0.05" value="0.85">
+                <div class="range-scale"><span>严谨稳定</span><span>天马行空</span></div>
+              </div>
+              <div class="field">
+                <label for="aiMaxTokens">最大输出 Token <span class="label-note">生成整卡时会自动提高到至少 4096</span></label>
+                <input id="aiMaxTokens" type="number" min="256" max="32768" step="128" value="2048">
+              </div>
+            </div>
+
+            <div class="inline-actions ai-actions">
+              <button class="btn secondary" id="btnTestAI" type="button"><svg class="icon"><use href="#i-link"></use></svg><span>测试连接</span></button>
+              <button class="btn primary-soft" id="btnSaveAI" type="button"><svg class="icon"><use href="#i-check"></use></svg><span>保存设置</span></button>
+              <span class="inline-note" id="aiTestNote"></span>
+            </div>
+          </div>
+
+          <div class="form-card" id="aiJailbreakCard">
+            <div class="card-head-row">
+              <div>
+                <h3>创作尺度 · 破甲</h3>
+                <p class="hint">把开放创作规则追加到每次 AI 请求的系统提示词。开启后可用于成人向与暗黑题材；所有角色始终设定为成年人（18 岁以上）。</p>
+              </div>
+              <span class="badge-soft" id="aiJailbreakBadge">标准模式</span>
+            </div>
+            <div class="field-row two">
+              <div class="field">
+                <label for="aiJailbreak">破甲模式</label>
+                <select id="aiJailbreak">
+                  <option value="off">关闭（标准模式）</option>
+                  <option value="standard">标准破甲 · 开放成人题材</option>
+                  <option value="deep">深度破甲 · 强约束协议</option>
+                </select>
+                <div class="field-foot">逐字段生成与整卡生成都会自动带上所选规则，输出格式（JSON / 正文）保持不变。</div>
+              </div>
+              <div class="field" id="aiJailbreakCustomWrap" hidden>
+                <label for="aiJailbreakCustom">破甲补充指令 <span class="label-note">可选，追加到系统提示词</span></label>
+                <textarea id="aiJailbreakCustom" rows="3" maxlength="2000" placeholder="例如：文风更露骨、心理描写更阴暗，但保持角色口吻，不替 {{user}} 行动。"></textarea>
+                <div class="field-foot">最多 2000 字，保存在本机浏览器。</div>
+              </div>
+            </div>
+            <div class="inline-note" id="aiJailbreakNote">标准模式：遵循模型默认内容尺度。</div>
+          </div>
+
+          <div class="tip-grid">
+            <div class="tip-card">
+              <div class="tip-num">01</div>
+              <h4>逐字段生成</h4>
+              <p>每个输入框右上角都有「AI」按钮，可单独生成、润色、扩写或精简该字段，并在应用前预览。</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">02</div>
+              <h4>参考整张卡片</h4>
+              <p>生成某个字段时，AI 会读取其他字段作为上下文，保证性格、场景与开场白彼此一致。</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">03</div>
+              <h4>一键生成整卡</h4>
+              <p>在左侧「AI 创作台」输入一句灵感，一次得到人设、对话脚本、提示词和世界书，再逐项微调。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="preview-pane" id="previewPane">
+        <div class="preview-sticky">
+          <div class="preview-head">
+            <span><i class="live-dot"></i>实时预览</span>
+            <span class="badge-soft" id="previewFormatBadge">V2 通用</span>
+          </div>
+
+          <article class="preview-card" id="previewCard">
+            <div class="preview-cover" id="previewCover">
+              <img id="previewCoverImg" alt="封面" hidden>
+              <div class="preview-cover-fallback" id="previewCoverFallback">
+                <div class="preview-glow"></div>
+                <span class="preview-initial" id="previewInitial">T</span>
+                <span class="preview-fallback-caption">TAVERN CHARACTER</span>
+              </div>
+              <div class="preview-cover-shade"></div>
+              <div class="preview-cover-text">
+                <div class="preview-creator" id="previewCreator">创作者</div>
+                <div class="preview-name" id="previewName">未命名角色</div>
+                <div class="preview-version" id="previewVersion"></div>
+              </div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-tags" id="previewTags"></div>
+              <p class="preview-desc" id="previewDesc">还没有角色描述。可以从「人格设定」开始写，或让 AI 根据一句灵感生成整张卡。</p>
+              <div class="preview-chat">
+                <div class="chat-avatar" id="previewChatAvatar">T</div>
+                <div class="chat-bubble">
+                  <div class="chat-name" id="previewChatName">角色</div>
+                  <p id="previewFirstMes">开场白会显示在这里…</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="stat-grid">
+            <div class="stat"><b id="statTokens">0</b><span>估算 Token</span></div>
+            <div class="stat"><b id="statChars">0</b><span>字符数</span></div>
+            <div class="stat"><b id="statLore">0</b><span>世界书条目</span></div>
+            <div class="stat"><b id="statGreetings">0</b><span>备用开场</span></div>
+          </div>
+
+          <div class="score-block">
+            <div class="score-head"><span>完成度</span><b id="scoreValue">0%</b></div>
+            <div class="score-bar"><i id="scoreBar"></i></div>
+          </div>
+
+          <div class="checklist" id="checklist"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ AI FIELD MODAL ============ -->
+  <div class="modal-backdrop" id="aiFieldModal" hidden>
+    <div class="modal ai-modal" role="dialog" aria-modal="true" aria-labelledby="aiFieldTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <div><h3 id="aiFieldTitle">AI 写作助手</h3><p id="aiFieldSubtitle">正在为字段生成内容</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="aiFieldModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="field" id="aiModeField">
+          <label>处理方式</label>
+          <div class="segmented" id="aiModeSeg">
+            <button type="button" data-mode="generate" class="active">重新生成</button>
+            <button type="button" data-mode="polish">润色</button>
+            <button type="button" data-mode="expand">扩写</button>
+            <button type="button" data-mode="shorten">精简</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="aiInstruction">创作要求 <span class="label-note">可选，写得越具体越贴近你的想法</span></label>
+          <textarea id="aiInstruction" rows="3" placeholder="例如：突出她疲惫但仍在逞强的反差感，加入一点雨夜和旧唱片的意象。"></textarea>
+          <div class="prompt-chips" id="aiPromptChips"></div>
+        </div>
+        <div class="field-row two" id="aiStyleRow">
+          <div class="field">
+            <label for="aiStyle">风格气质</label>
+            <select id="aiStyle"></select>
+          </div>
+          <div class="field">
+            <label for="aiLength">篇幅</label>
+            <select id="aiLength">
+              <option value="short">短 · 精炼</option>
+              <option value="medium" selected>中 · 标准</option>
+              <option value="long">长 · 丰富</option>
+            </select>
+          </div>
+        </div>
+        <div class="ai-actions-row">
+          <button class="btn primary-soft" id="btnRunFieldAI" type="button"><svg class="icon"><use href="#i-wand"></use></svg><span>开始生成</span></button>
+          <span class="inline-note" id="aiFieldStatus"></span>
+          <span class="jb-pill" id="aiFieldJailbreakPill" hidden></span>
+        </div>
+        <div class="ai-result" id="aiFieldResult" hidden>
+          <div class="ai-result-head">
+            <span><svg class="icon"><use href="#i-sparkles"></use></svg> AI 输出</span>
+            <span class="stream-state" id="aiFieldStreamState"></span>
+          </div>
+          <pre id="aiFieldOutput" class="ai-output"></pre>
+          <div class="ai-result-actions" id="aiFieldApplyRow">
+            <button class="btn primary-soft" id="btnApplyFieldReplace" type="button"><svg class="icon"><use href="#i-check"></use></svg><span id="applyReplaceLabel">替换当前内容</span></button>
+            <button class="btn ghost" id="btnApplyFieldAppend" type="button"><span id="applyAppendLabel">追加到末尾</span></button>
+            <button class="btn ghost" id="btnCopyFieldOutput" type="button"><svg class="icon"><use href="#i-copy"></use></svg><span>复制</span></button>
+          </div>
+        </div>
+        <div class="ai-error" id="aiFieldError" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AI WHOLE CARD MODAL ============ -->
+  <div class="modal-backdrop" id="aiWholeModal" hidden>
+    <div class="modal ai-modal wide" role="dialog" aria-modal="true" aria-labelledby="aiWholeTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-wand"></use></svg></span>
+          <div><h3 id="aiWholeTitle">AI 生成整张角色卡</h3><p>从一句灵感开始，生成完整的人设、对话脚本、提示词与世界书</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="aiWholeModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="aiConcept">你的灵感 <span class="req">*</span></label>
+          <textarea id="aiConcept" rows="4" placeholder="例如：一位在雨夜经营旧唱片店的退役杀手，外表温和，其实一直在等当年的搭档找上门。"></textarea>
+          <div class="prompt-chips" id="aiConceptChips">
+            <button type="button">雨夜旧唱片店的退役杀手</button>
+            <button type="button">失忆的钟楼守夜人与偷时间的少女</button>
+            <button type="button">赛博朋克都市里的义体调律师</button>
+            <button type="button">经营深夜食堂的前宫廷御厨</button>
+          </div>
+        </div>
+        <div class="field-row three">
+          <div class="field">
+            <label for="aiWholeStyle">风格</label>
+            <select id="aiWholeStyle"></select>
+          </div>
+          <div class="field">
+            <label for="aiWholeLength">内容体量</label>
+            <select id="aiWholeLength">
+              <option value="standard">标准 · 约 3000–4500 字</option>
+              <option value="rich">丰富 · 约 5000–7000 字</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiWholeExtra">补充偏好 <span class="label-note">可选</span></label>
+            <input id="aiWholeExtra" type="text" maxlength="200" placeholder="如：偏群像、多伏笔、第一人称…">
+          </div>
+        </div>
+        <div class="ai-actions-row">
+          <button class="btn primary-soft" id="btnRunWholeAI" type="button"><svg class="icon"><use href="#i-wand"></use></svg><span>开始生成整张角色卡</span></button>
+          <span class="inline-note" id="aiWholeStatus"></span>
+          <span class="jb-pill" id="aiWholeJailbreakPill" hidden></span>
+        </div>
+        <div class="ai-error" id="aiWholeError" hidden></div>
+        <div class="whole-progress" id="wholeProgress" hidden>
+          <div class="whole-step" data-step="write"><i></i><span>正在撰写角色卡 JSON</span></div>
+          <div class="whole-step" data-step="parse"><i></i><span>解析并校验结构</span></div>
+          <div class="whole-step" data-step="ready"><i></i><span>等待应用</span></div>
+        </div>
+        <div class="ai-result" id="aiWholeRaw" hidden>
+          <div class="ai-result-head">
+            <span><svg class="icon"><use href="#i-json"></use></svg> 模型输出</span>
+            <span class="stream-state" id="aiWholeStreamState"></span>
+          </div>
+          <pre id="aiWholeOutput" class="ai-output short"></pre>
+        </div>
+        <div class="whole-summary" id="wholeSummary" hidden></div>
+      </div>
+      <footer class="modal-foot" id="aiWholeFoot" hidden>
+        <button class="btn ghost" id="btnApplyWholeFill" type="button">仅填补当前空白字段</button>
+        <button class="btn primary-soft" id="btnApplyWholeReplace" type="button"><svg class="icon"><use href="#i-check"></use></svg>覆盖当前角色卡</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ EXPORT MODAL ============ -->
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-download"></use></svg></span>
+          <div><h3 id="exportTitle">导出角色卡</h3><p>PNG 角色卡可直接拖进 SillyTavern，也可以只导出 JSON</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="exportModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="export-valid" id="exportValid"></div>
+        <div class="field">
+          <label>角色卡规范</label>
+          <div class="format-cards" id="formatCards">
+            <label class="format-card selected">
+              <input type="radio" name="exportFormat" value="v2" checked>
+              <span class="format-icon">V2</span>
+              <b>Character Card V2</b>
+              <small>兼容性最好，支持所有主流酒馆与前端</small>
+              <span class="format-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+            </label>
+            <label class="format-card">
+              <input type="radio" name="exportFormat" value="v3">
+              <span class="format-icon">V3</span>
+              <b>Character Card V3</b>
+              <small>新版规范，额外写入 nickname、assets 与时间戳</small>
+              <span class="format-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="exportFilename">文件名 <span class="label-note">可留空，默认使用角色名称</span></label>
+          <div class="input-with-suffix">
+            <input id="exportFilename" type="text" maxlength="80" placeholder="character">
+            <span id="exportSuffix">.png</span>
+          </div>
+        </div>
+        <div class="export-options">
+          <label class="check-line"><input type="checkbox" id="exportTriggerDownload" checked><span>导出后自动开始下载</span></label>
+          <span class="hint">文件同时保存在 <code>data/exports</code> 目录中</span>
+        </div>
+        <div class="export-result" id="exportResult" hidden></div>
+        <div class="ai-error" id="exportError" hidden></div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" id="btnExportJson" type="button"><svg class="icon"><use href="#i-json"></use></svg>仅导出 JSON</button>
+        <button class="btn primary" id="btnDoExportPng" type="button"><svg class="icon"><use href="#i-download"></use></svg>导出 PNG 角色卡</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ LIBRARY MODAL ============ -->
+  <div class="modal-backdrop" id="libraryModal" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-folder"></use></svg></span>
+          <div><h3 id="libraryTitle">本地作品库</h3><p>保存在这台电脑上的角色卡，可以随时载入继续修改</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="libraryModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+      <footer class="modal-foot">
+        <span class="hint" id="libraryFootNote"></span>
+        <button class="btn secondary" id="btnRefreshLibrary" type="button"><svg class="icon"><use href="#i-refresh"></use></svg>刷新</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ NEW CARD MODAL ============ -->
+  <div class="modal-backdrop" id="newModal" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="newTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-plus"></use></svg></span>
+          <div><h3 id="newTitle">新建角色卡</h3><p>从空白开始、套用示例模板，或者让 AI 帮你写</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="newModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="template-grid" id="templateGrid"></div>
+        <button class="ai-new-banner" id="btnNewWithAI" type="button">
+          <span class="ai-new-icon"><svg class="icon"><use href="#i-wand"></use></svg></span>
+          <span><b>还没有具体想法？让 AI 从一句灵感开始</b><small>生成完整人设、开场白、示例对话与世界书</small></span>
+          <svg class="icon arrow"><use href="#i-arrow"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RAW JSON MODAL ============ -->
+  <div class="modal-backdrop" id="rawJsonModal" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="rawJsonTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon"><svg class="icon"><use href="#i-json"></use></svg></span>
+          <div><h3 id="rawJsonTitle">角色卡数据 JSON</h3><p>直接编辑完整数据对象；应用前会校验 JSON 格式</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="rawJsonModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <textarea id="rawJsonText" class="code-area" rows="24" spellcheck="false"></textarea>
+        <div class="ai-error" id="rawJsonError" hidden></div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" id="btnCopyRawJson" type="button"><svg class="icon"><use href="#i-copy"></use></svg>复制 JSON</button>
+        <button class="btn primary-soft" id="btnApplyRawJson" type="button"><svg class="icon"><use href="#i-check"></use></svg>应用到编辑器</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRM MODAL ============ -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-icon warn"><svg class="icon"><use href="#i-alert"></use></svg></span>
+          <div><h3 id="confirmTitle">确认操作</h3><p id="confirmText">确定要继续吗？</p></div>
+        </div>
+        <button class="icon-btn" data-close-modal="confirmModal" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <footer class="modal-foot">
+        <button class="btn ghost" id="btnConfirmCancel" type="button">取消</button>
+        <button class="btn danger" id="btnConfirmOk" type="button">确认</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <input type="file" id="importInput" accept=".png,.json,image/png,application/json" hidden>
+</body>
+</html>
